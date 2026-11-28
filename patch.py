@@ -1,9 +1,9 @@
 #!/bin/python3
 import re
 import urllib.request
-import json
 import zipfile
 import io
+import json
 
 def patch(data: bytearray, signature: bytes, patch: bytes):
     match = re.search(signature, data, re.DOTALL)
