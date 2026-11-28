@@ -5,13 +5,13 @@ import zipfile
 import io
 import json
 
-def patch(data: bytearray, signature: bytes, patch: bytes):
-    match = re.search(signature, data, re.DOTALL)
+def patch(binary: bytearray, signature: bytes, patch: bytes):
+    match = re.search(signature, binary, re.DOTALL)
     if not match:
         print(f"failed to find {signature.decode()}")
         return
     start = match.start()
-    data[start:start + len(patch)] = patch
+    binary[start:start + len(patch)] = patch
     print(f"0x{start:X} patched with {patch.hex(" ").upper()}")
 
 print(f"downloading mega hack")
