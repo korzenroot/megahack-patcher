@@ -14,12 +14,9 @@ def patch(data: bytearray, signature: bytes, patch: bytes):
     data[start:start + len(patch)] = patch
     print(f"0x{start:X} patched with {patch.hex(" ").upper()}")
 
-with urllib.request.urlopen(urllib.request.Request("https://absolllute.com/api/mega_hack/v9/install.json", headers={"User-Agent": ""})) as install_json:
-    version = next(bundle["version"] for package in json.load(install_json)["packages"] for bundle in package["bundles"] if bundle.get("geode"))
-
-print(f"downloading mega hack {version}")
-with zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(urllib.request.Request(f"https://absolllute.com/api/mega_hack/v9/files/{version}/absolllute.megahack.geode", headers={"User-Agent": ""})).read())) as original_zipfile, zipfile.ZipFile("absolllute.megahack.geode", "w") as patched_zipfile:
-    print(f"downloaded mega hack {version}")
+print(f"downloading mega hack")
+with zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(urllib.request.Request("https://absolllute.com/api/mega_hack/v9/files/v9.2.1/absolllute.megahack.geode", headers={"User-Agent": ""})).read())) as original_zipfile, zipfile.ZipFile("absolllute.megahack.geode", "w") as patched_zipfile:
+    print("downloaded mega hack")
     for name in original_zipfile.namelist():
         original_bytes = original_zipfile.read(name)
         if name == "mod.json":
