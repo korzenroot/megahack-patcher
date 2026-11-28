@@ -8,7 +8,7 @@ import io
 def patch(data: bytearray, signature: bytes, patch: bytes):
     match = re.search(signature, data, re.DOTALL)
     if not match:
-        print(f"Failed to find {signature.hex(" ").upper()}")
+        print(f"Failed to find {signature.decode()}")
         return
     start = match.start()
     data[start:start + len(patch)] = patch
