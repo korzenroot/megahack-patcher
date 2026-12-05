@@ -5,12 +5,12 @@ import zipfile
 import io
 import json
 
-def patch(binary, signature, patch):
+def patch(binary, signature, patch, offset):
     match = re.search(signature, binary, re.DOTALL)
     if not match:
         print(f"failed to find {signature.decode()}")
         return
-    start = match.start()
+    start = match.start() + offset
     binary[start:start + len(patch)] = patch
     print(f"0x{start:X} patched with {"".join(f"\\x{byte:02X}" for byte in patch)}")
 
