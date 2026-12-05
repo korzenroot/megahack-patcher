@@ -5,7 +5,7 @@ import zipfile
 import io
 import json
 
-def patch(binary: bytearray, signature: bytes, patch: bytes):
+def patch(binary, signature, patch):
     match = re.search(signature, binary, re.DOTALL)
     if not match:
         print(f"failed to find {signature.decode()}")
@@ -25,7 +25,6 @@ with zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(urllib.request.Request("h
             mod_json["dependencies"].pop("absolllute.installer")
             original_bytes = json.dumps(mod_json)
             print("absolllute.installer dependency patched")
-        # xref "LICENSE"
         elif name == "absolllute.megahack.dll":
             print("\npatching absolllute.megahack.dll")
             patched_bytes = bytearray(original_bytes)
