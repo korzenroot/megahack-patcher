@@ -6,7 +6,7 @@ import io
 import json
 
 def patch(binary, signature, patch, offset=0):
-    match = re.search(signature, binary, re.DOTALL)
+    match = re.search(signature, binary, 16)
     if not match:
         print(f"failed to find {signature.decode()}")
         return
