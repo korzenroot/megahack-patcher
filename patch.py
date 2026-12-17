@@ -15,7 +15,7 @@ def patch(binary, signature, patch, offset=0):
     print(f"0x{start:X} patched with {"".join(f"\\x{byte:02X}" for byte in patch)}")
 
 print("downloading mega hack")
-with zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(urllib.request.Request("https://absolllute.com/api/mega_hack/v9/files/v9.3.0/absolllute.megahack.geode", headers={"User-Agent": ""})).read())) as original_zipfile, zipfile.ZipFile("absolllute.megahack.geode", "w", compression=8) as patched_zipfile:
+with zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(urllib.request.Request("https://absolllute.com/api/mega_hack/v9/files/v9.3.1/absolllute.megahack.geode", headers={"User-Agent": ""})).read())) as original_zipfile, zipfile.ZipFile("absolllute.megahack.geode", "w", compression=8) as patched_zipfile:
     print("downloaded mega hack")
     for name in original_zipfile.namelist():
         original_bytes = original_zipfile.read(name)
