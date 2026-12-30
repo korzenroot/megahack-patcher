@@ -1,9 +1,5 @@
 #!/bin/python3
-import re
-import urllib.request
-import zipfile
-import io
-import json
+import re, urllib.request, zipfile, io, json
 
 def patch(binary, signature, patch, offset=0):
     match = re.search(signature, binary, 16)
